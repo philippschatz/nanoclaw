@@ -475,6 +475,20 @@ async function main(): Promise<void> {
   initDatabase();
   logger.info('Database initialized');
   loadState();
+
+  // Seed Julia's DM as a registered group if not already present
+  const juliaJid = '351933697446@s.whatsapp.net';
+  if (!registeredGroups[juliaJid]) {
+    registerGroup(juliaJid, {
+      name: 'Julia',
+      folder: 'whatsapp_julia',
+      trigger: `@${ASSISTANT_NAME}`,
+      added_at: new Date().toISOString(),
+      requiresTrigger: false,
+    });
+    logger.info('Seeded Julia DM as registered group');
+  }
+
   restoreRemoteControl();
 
   // Start credential proxy (containers route API calls through this)
